@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>LaTeX Studio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ============ Projects dashboard ============ -->
+<div id="home" class="view" hidden>
+  <header class="bar">
+    <div class="logo"><span class="logo-mark" aria-hidden="true">∑</span> LaTeX Studio</div>
+    <span class="sp"></span>
+    <button id="hConnect" class="btn connect" data-icon="plug" title="Let Claude work on your projects (MCP)">Connect Claude<span class="ldot" title="An assistant was active recently"></span></button>
+    <span id="engineChip" class="chip" hidden></span>
+  </header>
+  <main class="home-main">
+    <div class="home-head">
+      <h1>Projects</h1>
+      <div class="home-actions">
+        <input id="search" type="search" placeholder="Search projects" aria-label="Search projects" autocomplete="off">
+        <button id="hImport" class="btn">Import .zip</button>
+        <button id="hNew" class="btn primary">New project</button>
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="homeEmpty" class="empty" hidden></div>
+  </main>
+  <div id="dropVeil" class="veil" hidden><div>Drop a <b>.zip</b> to import it as a new project</div></div>
+</div>
+
+<!-- ============ Editor ============ -->
+<div id="editor" class="view" hidden>
+  <header class="bar">
+    <button id="back" class="btn icon" title="All projects" aria-label="All projects" data-icon="back"></button>
+    <button id="projName" class="crumb" aria-haspopup="menu"></button>
+    <span class="sp"></span>
+    <label class="field"><span>Main</span><select id="main" aria-label="Main file"></select></label>
+    <label class="field"><span>Engine</span><select id="engine" aria-label="TeX engine"></select></label>
+    <label class="switch" title="Recompile automatically after each save"><input type="checkbox" id="auto"><span class="track"></span><span>Auto</span></label>
+    <span id="pill" class="pill" data-state="idle" role="status">Ready</span>
+    <button id="eConnect" class="btn connect" data-icon="plug" title="Connect Claude (MCP)" aria-label="Connect Claude">Claude<span class="ldot" title="An assistant was active recently"></span></button>
+    <a id="download" class="btn" hidden data-icon="download">PDF</a>
+    <button id="compile" class="btn primary" data-icon="play">Recompile</button>
+  </header>
+
+  <div id="panes">
+    <aside id="side" aria-label="Project files">
+      <div class="side-head">
+        <span>Files</span>
+        <span class="side-btns">
+          <button id="newFile" class="btn icon sm" title="New file" aria-label="New file" data-icon="filePlus"></button>
+          <button id="newFolder" class="btn icon sm" title="New folder" aria-label="New folder" data-icon="folderPlus"></button>
+          <button id="upload" class="btn icon sm" title="Upload files" aria-label="Upload files" data-icon="upload"></button>
+        </span>
+      </div>
+      <div id="tree" role="tree" aria-label="Files"></div>
+      <input type="file" id="fileInput" multiple hidden>
+    </aside>
+    <div class="split" id="split1" role="separator" aria-orientation="vertical" aria-label="Resize file panel" tabindex="0"></div>
+
+    <section id="center" aria-label="Editor">
+      <div id="tabs" role="tablist"></div>
+      <div id="cmHost"></div>
+      <div id="media" hidden></div>
+      <div id="noFile" class="placeholder" hidden>Select a file to start editing</div>
+    </section>
+    <div class="split" id="split2" role="separator" aria-orientation="vertical" aria-label="Resize preview" tabindex="0"></div>
+
+    <section id="right" aria-label="Preview">
+      <div id="noEngine" class="banner" hidden></div>
+      <div id="previewWrap">
+        <iframe id="pdf" title="PDF preview"></iframe>
+        <div id="previewEmpty" class="placeholder">
+          <div class="paper" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p>Press <kbd>Ctrl</kbd> <kbd>Enter</kbd> to compile</p>
+        </div>
+      </div>
+      <div id="drawer" data-open="false">
+        <div class="drawer-bar">
+          <button class="dtab" data-tab="problems" aria-selected="true">Problems <span id="pCount" class="badge" hidden></span></button>
+          <button class="dtab" data-tab="log" aria-selected="false">Log</button>
+          <span class="sp"></span>
+          <button id="drawerToggle" class="btn icon sm" title="Show or hide" aria-label="Show or hide problems" data-icon="chevron"></button>
+        </div>
+        <div class="drawer-body">
+          <ul id="problems"></ul>
+          <pre id="log" hidden></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
+<div id="menu" class="menu" role="menu" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" id="zipInput" accept=".zip,application/zip" hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/stex/stex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

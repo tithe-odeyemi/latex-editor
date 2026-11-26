@@ -1,0 +1,5 @@
+# secrets and local data
+.mcp-token
+projects/
+bin/
+node_modules/
